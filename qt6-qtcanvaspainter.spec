@@ -7,6 +7,8 @@
 # Conditional build:
 # -- build targets
 %bcond_without	doc				# Documentation
+# -- features
+%bcond_without	pch				# pch (pre-compiled headers) in qmake
 # -- build system
 %bcond_with	samurai				# use ninja instead of samurai
 
@@ -219,10 +221,6 @@ export LDFLAGS="%{rpmldflags}"
 	-GNinja \
 	-DBUILD_SHARED_LIBS=ON \
 	-DBUILD_WITH_PCH=%{__ON_OFF pch} \
-	-DBUILD_qt3d=%{__ON_OFF qt3d} \
-	-DBUILD_qtquick3d=%{__ON_OFF qtquick3d} \
-	-DBUILD_qtquick3dphysics=%{__ON_OFF qtquick3dphysics} \
-	-DBUILD_qtwebengine=OFF \
 	%{?with_samurai:-DCMAKE_MAKE_PROGRAM:FILEPATH=/usr/bin/samu} \
 	-DCMAKE_INSTALL_PREFIX=%{_prefix} \
 	-DINSTALL_ARCHDATADIR=%{qt6dir} \
